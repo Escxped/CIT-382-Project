@@ -1,0 +1,203 @@
+/* ===============================
+   Page shell
+   =============================== */
+.closet-page {
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.closet-title {
+  font-size: 44px;
+  font-weight: 800;
+  margin: 0 0 18px 0;
+  letter-spacing: -0.02em;
+}
+
+/* ===============================
+   Add form
+   =============================== */
+.closet-form {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+.closet-form-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+.closet-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 0.7fr 0.7fr 0.7fr auto;
+  gap: 10px;
+}
+
+/* ===============================
+   Inputs & selects
+   =============================== */
+.closet-input,
+.closet-select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  outline: none;
+  font-size: 14px;
+}
+
+.closet-input::placeholder {
+  opacity: 0.55;
+}
+
+/* Custom select arrow */
+.closet-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 38px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.85) 50%),
+    linear-gradient(135deg, rgba(255,255,255,0.85) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%;
+  background-size:
+    6px 6px,
+    6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Dropdown options (best effort – browser-dependent) */
+.closet-select option {
+  background: #0b1220;
+  color: #ffffff;
+}
+
+/* Focus states */
+.closet-input:focus,
+.closet-select:focus {
+  border-color: rgba(120, 170, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(120, 170, 255, 0.18);
+}
+
+/* ===============================
+   Buttons
+   =============================== */
+.closet-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.closet-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ===============================
+   Error
+   =============================== */
+.closet-error {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 80, 80, 0.3);
+  background: rgba(255, 60, 60, 0.12);
+  color: #ffd0d0;
+}
+
+/* ===============================
+   Grid
+   =============================== */
+.closet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+/* ===============================
+   Card
+   =============================== */
+.closet-card {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+}
+
+.closet-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.closet-card-body {
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.closet-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Meta pills */
+.closet-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.closet-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.22);
+  opacity: 0.9;
+}
+
+/* Delete button */
+.closet-delete {
+  margin-top: 6px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 80, 80, 0.35);
+  background: rgba(255, 60, 60, 0.12);
+  color: #ffd0d0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.closet-delete:hover {
+  background: rgba(255, 60, 60, 0.2);
+}
+
+/* ===============================
+   Responsive
+   =============================== */
+@media (max-width: 900px) {
+  .closet-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

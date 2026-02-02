@@ -1,0 +1,309 @@
+/* ===============================
+   Dashboard Layout
+   =============================== */
+.dash {
+  padding: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===============================
+   Header
+   =============================== */
+.dash-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dash-title {
+  margin: 0 0 6px;
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: rgba(234, 240, 255, 0.96);
+}
+
+.dash-subtitle {
+  margin: 0;
+  opacity: 0.8;
+  color: rgba(234, 240, 255, 0.72);
+}
+
+/* ===============================
+   Buttons
+   =============================== */
+.dash-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+  user-select: none;
+}
+
+.dash-btn:active {
+  transform: translateY(1px);
+}
+
+.dash-btn-primary {
+  background: rgba(70, 92, 255, 0.92);
+  color: white;
+  border: 1px solid rgba(90, 110, 255, 0.45);
+  box-shadow: 0 12px 34px rgba(70, 92, 255, 0.18);
+}
+
+.dash-btn-primary:hover {
+  background: rgba(70, 92, 255, 1);
+  border-color: rgba(110, 130, 255, 0.65);
+}
+
+.dash-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.dash-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(234, 240, 255, 0.92);
+}
+
+.dash-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ===============================
+   Hero (Top row)
+   =============================== */
+.dash-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .dash-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-hero-left,
+.dash-hero-right {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22);
+}
+
+.dash-hero-title {
+  margin: 0 0 10px;
+  color: rgba(234, 240, 255, 0.95);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.dash-hero-text {
+  margin: 0 0 14px;
+  color: rgba(234, 240, 255, 0.78);
+  line-height: 1.45;
+}
+
+.dash-muted {
+  color: rgba(234, 240, 255, 0.92);
+  font-weight: 800;
+}
+
+/* ===============================
+   Input row
+   =============================== */
+.dash-input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-input {
+  flex: 1;
+  min-width: 260px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(234, 240, 255, 0.96);
+  outline: none;
+}
+
+.dash-input::placeholder {
+  opacity: 0.55;
+}
+
+.dash-input:focus {
+  border-color: rgba(120, 160, 255, 0.65);
+  box-shadow: 0 0 0 4px rgba(80, 120, 255, 0.16);
+}
+
+/* ===============================
+   Chips
+   =============================== */
+.dash-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.dash-chip {
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(234, 240, 255, 0.90);
+  cursor: pointer;
+  font-weight: 800;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+.dash-chip:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.dash-chip:active {
+  transform: translateY(1px);
+}
+
+/* ===============================
+   Links
+   =============================== */
+.dash-hero-links {
+  margin-top: 12px;
+}
+
+.dash-link {
+  color: rgba(180, 200, 255, 0.95);
+  text-decoration: none;
+  font-weight: 900;
+}
+
+.dash-link:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   Stats (right card)
+   =============================== */
+.dash-stat-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.dash-stat-title {
+  color: rgba(234, 240, 255, 0.75);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.dash-stat-big {
+  font-size: 36px;
+  margin-top: 10px;
+  font-weight: 950;
+  color: rgba(234, 240, 255, 0.96);
+}
+
+.dash-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dash-pill {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(234, 240, 255, 0.85);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.dash-stat-foot {
+  margin-top: 12px;
+}
+
+/* ===============================
+   Lower grid cards
+   =============================== */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18);
+  transition: transform 0.10s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.dash-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.dash-card-title {
+  margin: 0 0 8px;
+  color: rgba(234, 240, 255, 0.95);
+  font-weight: 900;
+}
+
+.dash-card-text {
+  margin: 0 0 14px;
+  color: rgba(234, 240, 255, 0.78);
+  line-height: 1.45;
+}
+
+/* ===============================
+   Bottom note
+   =============================== */
+.dash-note {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(234, 240, 255, 0.72);
+}

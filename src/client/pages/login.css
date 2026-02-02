@@ -1,0 +1,126 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: radial-gradient(
+    1000px 600px at 50% 30%,
+    #0b1b4d 0%,
+    #050814 60%,
+    #02030a 100%
+  );
+}
+
+.auth-card {
+  width: min(900px, 100%);
+  padding: 48px 56px;
+  border-radius: 18px;
+  background: rgba(10, 18, 48, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.auth-title {
+  margin: 0 0 28px;
+  text-align: center;
+  color: #eaf0ff;
+  font-size: 44px;
+  letter-spacing: 0.5px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 18px;
+}
+
+.auth-label {
+  display: grid;
+  gap: 10px;
+  color: rgba(234, 240, 255, 0.9);
+  font-size: 18px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 18px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: #eaf0ff;
+  font-size: 18px;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: rgba(120, 160, 255, 0.5);
+  box-shadow: 0 0 0 4px rgba(80, 120, 255, 0.15);
+}
+
+.auth-error {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 80, 80, 0.12);
+  border: 1px solid rgba(255, 80, 80, 0.25);
+  color: #ffd7d7;
+}
+
+/* ✅ Center the single Login button */
+.auth-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.auth-btn {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: none;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-btn-primary {
+  background: #465cff;
+  color: white;
+  width: min(520px, 100%);
+}
+
+.auth-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* (Kept in case you add a second button later) */
+.auth-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #eaf0ff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-links {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin-top: 22px;
+}
+
+.auth-link {
+  color: rgba(234, 240, 255, 0.75);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.auth-link:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.auth-success {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(80, 255, 150, 0.12);
+  border: 1px solid rgba(80, 255, 150, 0.25);
+  color: #d7ffe8;
+}

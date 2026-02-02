@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+var express_1 = require("express");
+var asyncHandler_js_1 = require("../middleware/asyncHandler.js");
+var items_js_1 = require("../controllers/items.js");
+var auth_js_1 = require("../controllers/auth.js");
+var router = (0, express_1.Router)();
+router.get("/", (0, asyncHandler_js_1.asyncHandler)(items_js_1.listItems));
+router.get("/:id", (0, asyncHandler_js_1.asyncHandler)(items_js_1.getItem));
+router.post("/", auth_js_1.requireAuth, (0, asyncHandler_js_1.asyncHandler)(items_js_1.createItem));
+router.put("/:id", auth_js_1.requireAuth, (0, asyncHandler_js_1.asyncHandler)(items_js_1.updateItem));
+router.delete("/:id", auth_js_1.requireAuth, (0, asyncHandler_js_1.asyncHandler)(items_js_1.deleteItem));
+exports.default = router;

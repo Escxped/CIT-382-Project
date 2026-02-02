@@ -1,0 +1,167 @@
+.profile {
+  padding: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.profile-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.profile-title {
+  margin: 0 0 6px;
+  font-size: 44px;
+  color: rgba(234,240,255,0.95);
+}
+
+.profile-subtitle {
+  margin: 0;
+  opacity: 0.75;
+}
+
+.profile-save {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 900;
+  background: #465cff;
+  color: white;
+  cursor: pointer;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.profile-card-title {
+  margin: 0 0 12px;
+  color: rgba(234,240,255,0.95);
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-label {
+  opacity: 0.7;
+  font-weight: 800;
+}
+
+.profile-value {
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+.profile-select {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.18);
+  color: rgba(234,240,255,0.95);
+  outline: none;
+}
+
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-chip {
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: rgba(234,240,255,0.90);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.profile-chip.active {
+  background: rgba(70,92,255,0.25);
+  border-color: rgba(70,92,255,0.45);
+}
+
+.profile-hint {
+  margin: 10px 0 0;
+  opacity: 0.72;
+  font-size: 13px;
+}
+
+.profile-toplinks {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.profile-back,
+.profile-link {
+  text-decoration: none;
+  font-weight: 800;
+  color: rgba(180, 200, 255, 0.95);
+}
+
+.profile-back:hover,
+.profile-link:hover {
+  text-decoration: underline;
+}
+
+/* Base select styling (you likely already have some of this) */
+.profile-select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 15, 35, 0.9);
+  color: rgba(235, 240, 255, 0.95);
+  font-weight: 700;
+  outline: none;
+}
+
+/* 🔥 IMPORTANT: dropdown menu options */
+.profile-select option {
+  background-color: #0f172a; /* dark background */
+  color: #e5e7eb;           /* light text */
+}
+
+/* Selected option */
+.profile-select option:checked {
+  background-color: #2563eb; /* blue highlight */
+  color: #ffffff;
+}
+
+/* Hovered option (works in some browsers) */
+.profile-select option:hover {
+  background-color: #1e40af;
+  color: #ffffff;
+}
