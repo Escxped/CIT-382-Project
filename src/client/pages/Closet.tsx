@@ -17,17 +17,19 @@ export default function Closet() {
 
   const [name, setName] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [category, setCategory] = useState("top");
   const [color, setColor] = useState("");
   const [formality, setFormality] = useState("casual");
 
+  useEffect(() => {
+    loadClothes();
+  }, []);
+
   async function loadClothes() {
     try {
       const res = await fetch("/api/clothes");
-      const text = await res.text();
-      const data = text ? JSON.parse(text) : [];
-
-      if (!res.ok) throw new Error("Failed to load closet");
+      const data = await res.json();
       setItems(data);
     } catch {
       setError("Failed to load closet");
@@ -36,34 +38,55 @@ export default function Closet() {
     }
   }
 
-  useEffect(() => {
-    loadClothes();
-  }, []);
+  function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] ?? null;
+    setSelectedImage(file);
+  }
+
+  async function uploadImage(file: File): Promise<string> {
+    const formData = new FormData();
+    formData.append("image", file);
+
+    const res = await fetch("/api/upload", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) throw new Error("Image upload failed");
+
+    return data.url;
+  }
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
 
     try {
+      let finalImageUrl = imageUrl.trim();
+
+      if (selectedImage) {
+        finalImageUrl = await uploadImage(selectedImage);
+      }
+
       const res = await fetch("/api/clothes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
-          image_url: imageUrl,
+          image_url: finalImageUrl || null,
           category,
           primary_color: color,
           formality,
         }),
       });
 
-      const text = await res.text();
-      const data = text ? JSON.parse(text) : null;
-
-      if (!res.ok) throw new Error(data?.error || "Failed to add item");
+      if (!res.ok) throw new Error("Failed to add item");
 
       setName("");
       setImageUrl("");
+      setSelectedImage(null);
       setColor("");
       setCategory("top");
       setFormality("casual");
@@ -75,14 +98,12 @@ export default function Closet() {
   }
 
   async function handleDelete(id: number) {
-    setError(null);
-
     try {
       const res = await fetch(`/api/clothes/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Failed to delete item");
       setItems((prev) => prev.filter((x) => x.id !== id));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to delete item");
+    } catch {
+      setError("Failed to delete item");
     }
   }
 
@@ -105,7 +126,14 @@ export default function Closet() {
 
           <input
             className="closet-input"
-            placeholder="Image URL"
+            type="file"
+            accept="image/*"
+            onChange={handleImageChange}
+          />
+
+          <input
+            className="closet-input"
+            placeholder="Image URL (optional)"
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
           />
@@ -151,39 +179,52 @@ export default function Closet() {
         <p>No clothes yet. Add some!</p>
       ) : (
         <div className="closet-grid">
-          {items.map((item) => (
-            <div key={item.id} className="closet-card">
-              {item.image_url && (
-                <img
-                  className="closet-img"
-                  src={item.image_url}
-                  alt={item.name || "clothing item"}
-                />
-              )}
+          {items.map((item) => {
+            const imageSrc =
+              item.image_url?.startsWith("/uploads/")
+                ? `http://localhost:3001${item.image_url}`
+                : item.image_url;
 
-              <div className="closet-card-body">
-                <h3 className="closet-name">{item.name || "Unnamed"}</h3>
+            return (
+              <div key={item.id} className="closet-card">
+                {imageSrc && (
+                  <img
+                    className="closet-img"
+                    src={imageSrc}
+                    alt={item.name || "clothing item"}
+                  />
+                )}
 
-                <div className="closet-meta">
-                  <span className="closet-pill">{item.category}</span>
-                  {item.primary_color && (
-                    <span className="closet-pill">{item.primary_color}</span>
-                  )}
-                  {item.formality && (
-                    <span className="closet-pill">{item.formality}</span>
-                  )}
+                <div className="closet-card-body">
+                  <h3 className="closet-name">
+                    {item.name || "Unnamed"}
+                  </h3>
+
+                  <div className="closet-meta">
+                    <span className="closet-pill">{item.category}</span>
+                    {item.primary_color && (
+                      <span className="closet-pill">
+                        {item.primary_color}
+                      </span>
+                    )}
+                    {item.formality && (
+                      <span className="closet-pill">
+                        {item.formality}
+                      </span>
+                    )}
+                  </div>
+
+                  <button
+                    className="closet-delete"
+                    onClick={() => handleDelete(item.id)}
+                    type="button"
+                  >
+                    Delete
+                  </button>
                 </div>
-
-                <button
-                  className="closet-delete"
-                  onClick={() => handleDelete(item.id)}
-                  type="button"
-                >
-                  Delete
-                </button>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

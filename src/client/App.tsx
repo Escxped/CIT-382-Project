@@ -7,6 +7,9 @@ import Forgot from "./pages/Forgot";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Profile from "./pages/Profile/profile";
 import Assistant from "./pages/Assistant/Assistant";
+import AssistantResults from "./pages/Assistant/AssistantResults";
+import SwipeAssistant from "./pages/Assistant/SwipeAssistant";
+
 
 import Navbar from "./components/Navbar/Navbar";
 import RequireAuth from "./components/auth/RequireAuth";
@@ -48,6 +51,8 @@ export default function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/assistant" element={<Assistant />} />
+          <Route path="/assistant/swipe" element={<SwipeAssistant />} />
+          <Route path="/assistant/results" element={<AssistantResults />} />
           <Route path="/closet" element={<Closet />} />
         </Route>
       </Route>

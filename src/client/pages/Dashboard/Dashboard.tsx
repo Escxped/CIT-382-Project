@@ -56,10 +56,18 @@ export default function Dashboard() {
   const [closetError, setClosetError] = useState<string | null>(null);
   const [clothes, setClothes] = useState<ClothingItem[]>([]);
 
-  function goSuggest() {
-    const prompt = occasion.trim();
+  // ✅ NEW: single helper to go to assistant with the prompt (no retyping)
+  function goToAssistantWithPrompt(text: string) {
+    const prompt = text.trim();
     if (!prompt) return;
-    navigate(`/assistant?prompt=${encodeURIComponent(prompt)}`);
+
+    navigate("/assistant", {
+      state: { prompt },
+    });
+  }
+
+  function goSuggest() {
+    goToAssistantWithPrompt(occasion);
   }
 
   useEffect(() => {
@@ -149,6 +157,9 @@ export default function Dashboard() {
               value={occasion}
               onChange={(e) => setOccasion(e.target.value)}
               placeholder="e.g., I have a meeting Thursday at 3pm"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") goSuggest();
+              }}
             />
             <button className="dash-btn dash-btn-primary" onClick={goSuggest} disabled={!occasion.trim()}>
               Get outfits
@@ -156,16 +167,17 @@ export default function Dashboard() {
           </div>
 
           <div className="dash-chips">
-            <button className="dash-chip" onClick={() => setOccasion("Business casual meeting at 3pm")}>
+            {/* ✅ UPDATED: chips now navigate to assistant with the prompt */}
+            <button className="dash-chip" onClick={() => goToAssistantWithPrompt("Business casual meeting at 3pm")}>
               Business meeting
             </button>
-            <button className="dash-chip" onClick={() => setOccasion("Date night at 7pm")}>
+            <button className="dash-chip" onClick={() => goToAssistantWithPrompt("Date night at 7pm")}>
               Date night
             </button>
-            <button className="dash-chip" onClick={() => setOccasion("Job interview tomorrow morning")}>
+            <button className="dash-chip" onClick={() => goToAssistantWithPrompt("Job interview tomorrow morning")}>
               Interview
             </button>
-            <button className="dash-chip" onClick={() => setOccasion("Gym session after class")}>
+            <button className="dash-chip" onClick={() => goToAssistantWithPrompt("Gym session after class")}>
               Gym
             </button>
           </div>
@@ -193,11 +205,21 @@ export default function Dashboard() {
             {closetError && <p className="dash-subtitle">{closetError}</p>}
 
             <div className="dash-pill-row">
-              <span className="dash-pill">{labelForCategory("top")}: {counts.top}</span>
-              <span className="dash-pill">{labelForCategory("bottom")}: {counts.bottom}</span>
-              <span className="dash-pill">{labelForCategory("shoes")}: {counts.shoes}</span>
-              <span className="dash-pill">{labelForCategory("outerwear")}: {counts.outerwear}</span>
-              <span className="dash-pill">{labelForCategory("accessory")}: {counts.accessory}</span>
+              <span className="dash-pill">
+                {labelForCategory("top")}: {counts.top}
+              </span>
+              <span className="dash-pill">
+                {labelForCategory("bottom")}: {counts.bottom}
+              </span>
+              <span className="dash-pill">
+                {labelForCategory("shoes")}: {counts.shoes}
+              </span>
+              <span className="dash-pill">
+                {labelForCategory("outerwear")}: {counts.outerwear}
+              </span>
+              <span className="dash-pill">
+                {labelForCategory("accessory")}: {counts.accessory}
+              </span>
             </div>
 
             {/* optional: show 3 most recent */}
